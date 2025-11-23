@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Srinika N — UI/UX Designer</title>
+  <meta name="description" content="Srinika N — UI/UX Designer. UI, UX, Prototyping, Web & App design, Figma, Adobe XD, AI & ML models" />
+  <style>
+    /* ====== Professional Colorful Portfolio (Single file) ====== */
+    :root{
+      --bg:#071023;
+      --card:#0f1724;
+      --text:#e6eef8;
+      --muted:#aeb8cf;
+      --accent1:#ff4d9d;
+      --accent2:#6d5bff;
+      --accent3:#00eaff;
+      --glass: rgba(255,255,255,0.04);
+      --glass-strong: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:var(--text);-webkit-font-smoothing:antialiased;background:linear-gradient(135deg,var(--bg) 0%, #071426 60%, #0b1430 100%)}
+
+    /* floating aurora */
+    .aurora{position:fixed;right:-180px;top:-140px;width:420px;height:420px;border-radius:50%;background:conic-gradient(from 120deg,var(--accent1),var(--accent2),var(--accent3),var(--accent1));filter:blur(120px);opacity:0.55;pointer-events:none;z-index:0;animation:spin 18s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .container{max-width:1100px;margin:0 auto;padding:36px;position:relative;z-index:1}
+    header{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:18px;box-shadow:0 10px 30px rgba(109,91,255,0.12)}
+    nav a{margin-left:18px;color:var(--muted);font-weight:600}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-top:18px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(2,6,23,0.6);transition:transform .32s,box-shadow .32s}
+    .card:hover{transform:translateY(-8px)}
+
+    h1{font-size:36px;margin:0 0 10px}
+    .title-gradient{background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));-webkit-background-clip:text;color:transparent;display:inline-block}
+    p.lead{color:var(--muted);margin:0 0 14px;line-height:1.6}
+
+    .cta{display:flex;gap:12px;margin-top:12px}
+    .btn{padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;border:0}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent3));color:white;box-shadow:0 10px 26px rgba(0,234,255,0.08)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .profile{display:flex;flex-direction:column;align-items:center;gap:14px}
+    .avatar{width:140px;height:140px;border-radius:16px;background:linear-gradient(90deg,#fff,#f7f7f7);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:34px}
+    .stats{display:flex;gap:10px}
+    .stat{background:var(--glass);padding:10px;border-radius:10px;text-align:center;min-width:84px}
+    .stat strong{display:block;color:white}
+    .stat small{color:var(--muted)}
+
+    /* sections */
+    section{padding:48px 0}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+
+    .chip{background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);font-weight:600;color:var(--muted);margin:4px}
+
+    /* services */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .service h4{margin:0 0 8px;color:white}
+    .service p{margin:0;color:var(--muted)}
+
+    /* projects */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{height:180px;border-radius:14px;background:linear-gradient(135deg,rgba(255,77,157,0.12),rgba(0,234,255,0.08));padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;cursor:pointer;border:1px solid rgba(255,255,255,0.06);transition:transform .28s,box-shadow .28s}
+    .project h4{margin:0 0 6px}
+    .project p{margin:0;color:var(--muted)}
+    .project:hover{transform:translateY(-10px);box-shadow:0 18px 40px rgba(0,0,0,0.45)}
+
+    /* modal */
+    #modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:99}
+    #modalCard{width:92%;max-width:900px;border-radius:12px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+
+    /* small screens */
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.projects{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.projects{grid-template-columns:1fr}.container{padding:18px}}
+
+    /* reveal animation */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* typing */
+    .typing{display:inline-block;white-space:nowrap}
+    .cursor{display:inline-block;width:2px;height:18px;background:var(--accent3);margin-left:8px;animation:blink .9s steps(2) infinite}
+    @keyframes blink{50%{opacity:0}}
+  </style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SN</div>
+        <div>
+          <div style="font-weight:800">Srinika N</div>
+          <div style="font-size:12px;color:var(--muted)">UI/UX Designer • AI & ML</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card reveal">
+          <h1>Hi, I’m <span class="title-gradient">Srinika</span> — <span style="color:var(--muted);font-weight:700">UI/UX Designer</span></h1>
+          <p class="lead">I design clean, user-friendly digital experiences — from research and prototyping to polished interfaces and usable products.</p>
+
+          <div style="margin-top:8px;margin-bottom:12px">
+            <span class="typing" id="typing"></span><span class="cursor" aria-hidden="true"></span>
+          </div>
+
+          <div class="cta">
+            <a class="btn btn-primary" href="#contact">Hire me</a>
+            <a class="btn btn-ghost" href="#projects">See projects</a>
+          </div>
+
+          <div style="margin-top:16px;color:var(--muted);font-size:14px">
+            <strong style="color:white">Education:</strong> AI & ML, UI & UX Designing
+          </div>
+        </div>
+
+        <aside class="profile card profile reveal">
+          <div class="avatar">SN</div>
+          <div style="text-align:center">
+            <div style="font-weight:700;color:white">Srinika N</div>
+            <div style="color:var(--muted);font-size:13px">UI/UX Designer • Python & AI Models</div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <a class="btn btn-primary" href="mailto:srinikanatraj@gmail.com">Email</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/srinika-n-659771372/" target="_blank">LinkedIn</a>
+          </div>
+
+          <div class="stats" style="margin-top:12px">
+            <div class="stat"><strong>5+</strong><small>Projects</small></div>
+            <div class="stat"><strong>Figma</strong><small>Main Tool</small></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" class="reveal">
+        <div class="card">
+          <h2>About me</h2>
+          <p style="color:var(--muted);line-height:1.7">Hi, I’m Srinika, a passionate UI/UX Designer who loves creating clean, user-friendly, and meaningful digital experiences. I focus on understanding user needs and turning ideas into intuitive interfaces that look great and work smoothly. My goal is to design products that make people’s lives easier and more enjoyable.</p>
+        </div>
+      </section>
+
+      <section id="skills" class="reveal">
+        <h2>Skills</h2>
+        <div class="grid" style="margin-top:14px">
+          <div class="card">
+            <h4>UI Design</h4>
+            <div style="margin-top:10px;display:flex;flex-wrap:wrap">
+              <span class="chip">Visual Design</span>
+              <span class="chip">Layout & Grid</span>
+              <span class="chip">Typography</span>
+              <span class="chip">Color Theory</span>
+              <span class="chip">Design Systems</span>
+              <span class="chip">Iconography</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>UX Design</h4>
+            <div style="margin-top:10px;display:flex;flex-wrap:wrap">
+              <span class="chip">User Research</span>
+              <span class="chip">Personas</span>
+              <span class="chip">Journey Mapping</span>
+              <span class="chip">Wireframing</span>
+              <span class="chip">Prototyping</span>
+              <span class="chip">Usability Testing</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>Tools & Extras</h4>
+            <div style="margin-top:10px;display:flex;flex-wrap:wrap">
+              <span class="chip">Figma</span>
+              <span class="chip">Adobe XD</span>
+              <span class="chip">Photoshop</span>
+              <span class="chip">Illustrator</span>
+              <span class="chip">FigJam / Miro</span>
+            </div>
+            <div style="margin-top:10px;color:var(--muted)"><strong style="color:white">Additional:</strong> Responsive Web Design, Interaction & Motion Design, Basic HTML/CSS</div>
+          </div>
+
+          <div class="card">
+            <h4>AI & ML</h4>
+            <p style="color:var(--muted)">Python and AI/ML models to inform UX decisions, personalization, and prototyping smarter interactions.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="reveal">
+        <h2>Services</h2>
+        <div class="services" style="margin-top:14px">
+          <div class="service card"><h4>User Interface (UI) Design</h4><p>Modern, clean screens – web & mobile, design systems & UI kits.</p></div>
+          <div class="service card"><h4>User Experience (UX) Design</h4><p>User research, personas, journey mapping, wireframes to high-fidelity flows.</p></div>
+          <div class="service card"><h4>Prototyping</h4><p>Interactive prototypes, clickable mockups, micro-interactions and motion design.</p></div>
+          <div class="service card"><h4>Website & App Design</h4><p>Landing pages, responsive web apps, mobile apps, dashboards & SaaS products.</p></div>
+          <div class="service card"><h4>Usability Testing</h4><p>Identify pain points, test workflows, and recommend A/B tests.</p></div>
+          <div class="service card"><h4>Branding & Visual Design</h4><p>Logos, iconography, color palettes, and typography systems.</p></div>
+        </div>
+      </section>
+
+      <section id="projects" class="reveal">
+        <h2>Projects</h2>
+        <div class="projects" style="margin-top:16px">
+          <div class="project" onclick="openProject('smarthome')">
+            <h4>SmartHome Control App</h4>
+            <p>A modern mobile app UI for controlling home devices like lights, AC, and security.</p>
+          </div>
+
+          <div class="project" onclick="openProject('edulearn')">
+            <h4>EduLearn E-Learning Platform</h4>
+            <p>A full web platform UI/UX for online courses, dashboards, and student progress tracking.</p>
+          </div>
+
+          <div class="project" onclick="openProject('foodio')">
+            <h4>Foodio — Food Delivery App</h4>
+            <p>A sleek and intuitive food delivery mobile app with tracking, ordering, and restaurant browsing.</p>
+          </div>
+        </div>
+        <div style="margin-top:12px;color:var(--muted)">Click any project to view a short preview.</div>
+      </section>
+
+      <section id="contact" class="reveal">
+        <div class="card">
+          <h2>Contact</h2>
+          <p style="color:var(--muted)">Available for freelance projects and full-time roles. Let’s build something great together.</p>
+          <ul style="color:var(--muted);line-height:1.8">
+            <li><strong style="color:white">Email:</strong> <a href="mailto:srinikanatraj@gmail.com">srinikanatraj@gmail.com</a></li>
+            <li><strong style="color:white">LinkedIn:</strong> <a href="https://www.linkedin.com/in/srinika-n-659771372/" target="_blank">Srinika N</a></li>
+            <li><strong style="color:white">GitHub:</strong> <a href="https://github.com/srinikanatraj" target="_blank">github.com/srinikanatraj</a></li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+
+    <footer style="padding:28px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center">
+      <div>© <span id="year"></span> Srinika N — UI/UX Designer</div>
+      <div><a href="https://www.linkedin.com/in/srinika-n-659771372/" target="_blank" style="color:var(--muted);margin-right:12px">LinkedIn</a><a href="https://github.com/srinikanatraj" target="_blank" style="color:var(--muted)">GitHub</a></div>
+    </footer>
+  </div>
+
+  <!-- project modal -->
+  <div id="modal" aria-hidden="true" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:120">
+    <div id="modalCard" style="width:92%;max-width:900px;border-radius:12px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)">
+      <button id="closeModal" style="position:absolute;right:22px;top:22px;background:transparent;border:0;color:var(--muted);font-weight:700;cursor:pointer">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+    },{threshold:0.15});
+    reveals.forEach(r=>obs.observe(r));
+
+    // typing loop
+    const phrases = ['Modern UI Design','Human-centered UX','Interactive Prototypes','Figma & Adobe XD Specialist'];
+    let pIndex=0; const typingEl = document.getElementById('typing');
+    function typeLoop(){
+      const text = phrases[pIndex]; let i=0; typingEl.textContent='';
+      const t = setInterval(()=>{ typingEl.textContent += text[i++] || ''; if(i>text.length){ clearInterval(t); setTimeout(()=>{ pIndex=(pIndex+1)%phrases.length; typeLoop(); },1100); } },36);
+    }
+    typeLoop();
+
+    // projects modal
+    function openProject(id){
+      const modal = document.getElementById('modal'); const content = document.getElementById('modalContent');
+      let html = '';
+      if(id === 'smarthome'){
+        html = `<h3 style="margin-top:0;color:var(--text)">SmartHome Control App</h3><p style="color:var(--muted)">Mobile app UI for controlling lights, AC, and security. Focused on quick controls, accessibility, and energy-saving flows.</p><p style="color:var(--muted);font-weight:700">Tools: Figma, Prototyping, Micro-interactions</p>`;
+      } else if(id === 'edulearn'){
+        html = `<h3 style="margin-top:0;color:var(--text)">EduLearn E-Learning Platform</h3><p style="color:var(--muted)">Web platform design for courses, student dashboards, progress tracking, and assessments with teacher/admin flows.</p><p style="color:var(--muted);font-weight:700">Tools: Figma, Adobe XD, Usability Testing</p>`;
+      } else if(id === 'foodio'){
+        html = `<h3 style="margin-top:0;color:var(--text)">Foodio — Food Delivery App</h3><p style="color:var(--muted)">Sleek mobile app for ordering, tracking delivery, and browsing restaurants with smooth checkout and rating flows.</p><p style="color:var(--muted);font-weight:700">Tools: Figma, Prototyping, Motion Design</p>`;
+      }
+      content.innerHTML = html;
+      modal.style.display = 'flex'; modal.setAttribute('aria-hidden','false');
+    }
+    document.getElementById('closeModal').addEventListener('click', ()=>{ document.getElementById('modal').style.display='none'; document.getElementById('modal').setAttribute('aria-hidden','true'); });
+    document.getElementById('modal').addEventListener('click', e=>{ if(e.target.id === 'modal') { document.getElementById('modal').style.display='none'; document.getElementById('modal').setAttribute('aria-hidden','true'); } });
+
+    // project hover tilt
+    document.querySelectorAll('.project').forEach(card=>{
+      card.addEventListener('mousemove', e=>{
+        const r = card.getBoundingClientRect(); const x = (e.clientX - r.left - r.width/2)/12; const y = (e.clientY - r.top - r.height/2)/12;
+        card.style.transform = `perspective(600px) rotateX(${ -y }deg) rotateY(${ x }deg) translateZ(0)`;
+      });
+      card.addEventListener('mouseleave', ()=>{ card.style.transform = ''; });
+    });
+  </script>
+</body>
+</html>
