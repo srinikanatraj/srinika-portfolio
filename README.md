@@ -136,3 +136,5 @@ UI/UX Designer • AI & ML Enthusiast
 ---
 
 ⭐ *Designed to showcase creativity, usability, and modern UI/UX principles.*
+
+OUTPUT:https://srinikanatraj.github.io/srinika-portfolio/
